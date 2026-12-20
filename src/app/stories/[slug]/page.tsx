@@ -10,20 +10,44 @@ export function generateStaticParams() {
   return KIDS_STORIES.map((story) => ({ slug: story.slug }));
 }
 
+function toIsoDuration(mmss?: string): string {
+  if (!mmss) return 'PT1M';
+  const parts = mmss.split(':').map((n) => Number(n));
+  if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+    const [mins, secs] = parts;
+    return `PT${mins > 0 ? `${mins}M` : ''}${secs > 0 || mins === 0 ? `${secs}S` : ''}`;
+  }
+  return 'PT1M';
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const story = getStoryBySlug(slug);
   if (!story) return { title: 'Story Not Found | Root to Fruit Kids' };
 
+  const mediaFormat = story.videoUrl ? 'Free Video, Quiz & Activity' : 'Free Story, Quiz & Activity';
+  const seoTitle = `${story.reference} Bible Story for Kids: ${story.title} (${mediaFormat}) | Root to Fruit Kids`;
+
   return {
-    title: `${story.title} (${story.reference}) — Kids Bible Story | Root to Fruit Kids`,
-    description: `${story.subtitle} Free Bible story for ages 4–11 with memory verse, Olive’s fun quiz, kids’ prayer, and printable Sunday-school sheet.`,
+    title: seoTitle,
+    description: `${story.subtitle} Free, ad-free Bible story for ages 4–11 with memory verse, Olive’s fun quiz, kids’ prayer, and printable Sunday-school sheet.`,
     alternates: { canonical: `/stories/${story.slug}` },
     openGraph: {
-      title: `${story.title} (${story.reference}) | Root to Fruit Kids`,
+      title: `${story.reference} Bible Story for Kids: ${story.title} | Root to Fruit Kids`,
       description: story.subtitle,
       url: `https://kids.root-to-fruit.faith/stories/${story.slug}`,
-      ...(story.posterImage ? { images: [{ url: story.posterImage, width: 1280, height: 720, alt: story.title }] } : {}),
+      ...(story.posterImage
+        ? {
+            images: [
+              {
+                url: story.posterImage,
+                width: 1280,
+                height: 720,
+                alt: `${story.reference} Bible story for kids: ${story.title} — Living Sketchbook illustration`,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
@@ -37,9 +61,98 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
   const prevStory = currentIdx > 0 ? KIDS_STORIES[currentIdx - 1] : null;
   const nextStory = currentIdx < KIDS_STORIES.length - 1 ? KIDS_STORIES[currentIdx + 1] : null;
   const adultStudyUrl = `https://root-to-fruit.faith/bible/${story.bookSlug}/${story.chapter}`;
+  const pageUrl = `https://kids.root-to-fruit.faith/stories/${story.slug}`;
+  const fullTranscript = [
+    ...story.storyParagraphs,
+    `Big Takeaway: ${story.bigTakeaway}`,
+  ].join(' ');
+
+  const structuredData: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Root to Fruit Kids',
+          item: 'https://kids.root-to-fruit.faith',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: `${story.reference}: ${story.title}`,
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: `${story.reference} Bible Story for Kids: ${story.title}`,
+      description: story.subtitle,
+      url: pageUrl,
+      inLanguage: 'en-GB',
+      isAccessibleForFree: true,
+      isFamilyFriendly: true,
+      educationalLevel: 'Ages 4–11',
+      learningResourceType: story.videoUrl
+        ? ['Animated Video', 'Bible Story', 'Quiz', 'Printable Activity']
+        : ['Bible Story', 'Quiz', 'Printable Activity'],
+      teaches: story.bigTakeaway,
+      about: [story.reference, story.topicTag, 'Children’s Bible Study'],
+      publisher: {
+        '@type': 'Organization',
+        name: 'Root to Fruit Bible Study',
+        url: 'https://root-to-fruit.faith',
+      },
+      isBasedOn: adultStudyUrl,
+      hasPart: {
+        '@type': 'Quiz',
+        name: `Olive’s Quick Quiz: ${story.title}`,
+        about: story.reference,
+        hasPart: story.quiz.map((q) => ({
+          '@type': 'Question',
+          name: q.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: q.options[q.correctIndex],
+          },
+        })),
+      },
+    },
+  ];
+
+  if (story.videoUrl) {
+    structuredData.push({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: `${story.reference} Bible Story for Kids: ${story.title}`,
+      description: `${story.subtitle} Big Takeaway: ${story.bigTakeaway}`,
+      thumbnailUrl: story.posterImage
+        ? [`https://kids.root-to-fruit.faith${story.posterImage}`]
+        : ['https://kids.root-to-fruit.faith/images/mark-10-poster.jpg'],
+      uploadDate: story.uploadDate || '2026-12-20',
+      duration: toIsoDuration(story.videoDuration),
+      contentUrl: story.videoUrl,
+      embedUrl: pageUrl,
+      inLanguage: 'en-GB',
+      isFamilyFriendly: true,
+      transcript: fullTranscript,
+      publisher: {
+        '@type': 'Organization',
+        name: 'Root to Fruit Kids',
+        url: 'https://kids.root-to-fruit.faith',
+      },
+    });
+  }
 
   return (
     <main style={{ paddingTop: '24px' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="container" style={{ maxWidth: '840px' }}>
         {/* Back Breadcrumb */}
         <div className="no-print" style={{ marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
@@ -95,6 +208,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               preload="metadata"
               playsInline
               poster={story.posterImage}
+              aria-label={`${story.reference} animated Bible story for kids: ${story.title}`}
               style={{
                 width: '100%',
                 borderRadius: '12px',
@@ -103,6 +217,15 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               }}
             >
               <source src={story.videoUrl} type="video/mp4" />
+              {story.captionsUrl && (
+                <track
+                  kind="captions"
+                  src={story.captionsUrl}
+                  srcLang="en-GB"
+                  label="English captions"
+                  default
+                />
+              )}
               Your browser does not support video playback.
             </video>
           </section>
@@ -110,7 +233,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           <section className="sketch-card" style={{ padding: '14px', marginBottom: '26px' }}>
             <img
               src={story.posterImage}
-              alt={`${story.title} — Living Sketchbook illustration`}
+              alt={`${story.reference} Bible story for kids: ${story.title} — Living Sketchbook illustration`}
               style={{ width: '100%', borderRadius: '12px', display: 'block' }}
             />
           </section>

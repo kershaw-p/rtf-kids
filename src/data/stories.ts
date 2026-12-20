@@ -20,6 +20,8 @@ export interface KidsStory {
   paperTint: string;
   videoUrl?: string;
   videoDuration?: string;
+  captionsUrl?: string;
+  uploadDate?: string;
   posterImage?: string;
   bigTakeaway: string;
   storyParagraphs: string[];
@@ -55,6 +57,8 @@ export const KIDS_STORIES: KidsStory[] = [
     paperTint: '#FFF4E6',
     videoUrl: 'https://media.root-to-fruit.faith/audio/kids/mark-10.mp4',
     videoDuration: '0:59',
+    captionsUrl: '/captions/mark-10.vtt',
+    uploadDate: '2026-12-20',
     posterImage: '/images/mark-10-poster.jpg',
     bigTakeaway: 'Nobody is too small or too unimportant for Jesus — everyone is welcome!',
     storyParagraphs: [
