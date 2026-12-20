@@ -94,12 +94,12 @@ export const KIDS_STORIES: KidsStory[] = [
       },
     ],
     kidsPrayer: 'Dear Jesus, thank you that I am never too small and never in the way. Help me to welcome others who feel left out this week. Amen.',
-    activityIdea: 'Draw a big welcome mat on paper and write the names of friends, family, or someone at school you can invite to play this week.',
+    activityIdea: 'Draw a big welcome mat on paper and write the names of friends, family, or someone at school you can invite to play this week. And remember: if you ever feel left out or picked on yourself, always tell a trusted grown-up — you deserve kindness and help too.',
     leaderDrawer: {
       quickContext: 'In the first-century world, children held almost no social status, so the disciples assumed Jesus was too busy for them. Jesus turns that upside down — taking the children up in his arms to bless them (v. 16) and teaching that everyone must receive God’s kingdom with the simple, open-handed trust of a little child (v. 15).',
       questionYounger: 'Have you ever felt left out of a game or a group? How does it feel to know Jesus took the children into his arms and blessed them?',
       questionOlder: 'In Mark 10:15, Jesus says we must receive God’s kingdom like a little child. What does simple, humble trust in God look like — and how should it shape how we treat people who get ignored or picked on?',
-      actionStep: 'Choose one person at school, church, or home this week whom you can deliberately include so they do not feel left out.',
+      actionStep: 'Choose one person at school, church, or home this week whom you can deliberately include — and remind your child that if they ever feel left out or picked on themselves, they should always tell a trusted adult.',
     },
   },
   {
