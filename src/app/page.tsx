@@ -368,11 +368,44 @@ export default function KidsHomePage() {
           <h2 style={{ margin: '0 0 8px 0', fontSize: '1.35rem', color: '#1e293b' }}>
             💚 Built for Parents, Families &amp; Sunday Schools
           </h2>
-          <p style={{ margin: '0 0 12px 0', color: '#334155', fontSize: '0.96rem' }}>
+          <p style={{ margin: '0 0 16px 0', color: '#334155', fontSize: '0.96rem' }}>
             Every story includes a quiet collapsible <strong>For Grown-Ups &amp; Leaders</strong> drawer with age-appropriate discussion questions, a one-click <strong>A4 Printable Sheet</strong>, and a direct link to the full adult Bible study on <strong>root-to-fruit.faith</strong>.
           </p>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: '12px',
+              marginBottom: '16px',
+            }}
+          >
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #d7e6c9', borderRadius: '10px', padding: '12px 14px' }}>
+              <strong style={{ display: 'block', color: '#465e29', fontSize: '0.9rem', marginBottom: '3px' }}>
+                1. Watch or Read Together
+              </strong>
+              <span style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.5 }}>
+                Play the short Living Sketchbook episode or read the plain-English story aloud (2–3 minutes).
+              </span>
+            </div>
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #d7e6c9', borderRadius: '10px', padding: '12px 14px' }}>
+              <strong style={{ display: 'block', color: '#465e29', fontSize: '0.9rem', marginBottom: '3px' }}>
+                2. Chat &amp; Play Olive’s Quiz
+              </strong>
+              <span style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.5 }}>
+                Talk over the taped Big Takeaway, try the 3-question quiz, and peek inside the Grown-Ups drawer for age 4–7 &amp; 8–11 questions.
+              </span>
+            </div>
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #d7e6c9', borderRadius: '10px', padding: '12px 14px' }}>
+              <strong style={{ display: 'block', color: '#465e29', fontSize: '0.9rem', marginBottom: '3px' }}>
+                3. Pray &amp; Try the Activity
+              </strong>
+              <span style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.5 }}>
+                Finish with the short kids’ prayer and a simple hands-on craft or family action step (or print the A4 sheet).
+              </span>
+            </div>
+          </div>
           <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>
-            Zero adverts · Zero user accounts · Zero tracking cookies · Completely free forever.
+            Zero adverts · Zero comments · Zero user accounts · Zero tracking cookies · Completely free forever.
           </p>
         </section>
       </div>

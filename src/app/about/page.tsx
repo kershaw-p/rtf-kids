@@ -33,6 +33,25 @@ export default function KidsAboutPage() {
 
           <div
             style={{
+              backgroundColor: '#eef7fa',
+              border: '1.5px solid #c5e2ec',
+              borderRadius: '12px',
+              padding: '18px 22px',
+              marginBottom: '22px',
+            }}
+          >
+            <h2 style={{ margin: '0 0 8px 0', fontSize: '1.15rem', color: '#1e293b' }}>
+              How to Use These Stories Together (10-Minute Session)
+            </h2>
+            <ol style={{ margin: 0, paddingLeft: '20px', color: '#334155', lineHeight: 1.75, display: 'grid', gap: '4px', fontSize: '0.95rem' }}>
+              <li><strong>Watch or read together:</strong> Play the short Living Sketchbook episode (with captions on or off) or read the story aloud.</li>
+              <li><strong>Talk about the Big Takeaway &amp; play Olive’s Quiz:</strong> Reinforce the core truth and use the quiet <em>For Grown-Ups</em> drawer for age 4–7 and 8–11 questions.</li>
+              <li><strong>Pray &amp; try the activity:</strong> Close with the short kids’ prayer and the hands-on activity — or tap <em>Print A4 Sheet</em> for Sunday school.</li>
+            </ol>
+          </div>
+
+          <div
+            style={{
               backgroundColor: '#f2f7ec',
               border: '1.5px solid #c9dcba',
               borderRadius: '12px',
