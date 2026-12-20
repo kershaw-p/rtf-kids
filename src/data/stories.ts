@@ -611,6 +611,11 @@ export const KIDS_STORIES: KidsStory[] = [
     emoji: '⭐',
     accentColor: '#B83200',
     paperTint: '#FFF4E6',
+    videoUrl: 'https://media.root-to-fruit.faith/audio/kids/luke-2.mp4',
+    videoDuration: '1:00',
+    captionsUrl: '/captions/luke-02.vtt',
+    uploadDate: '2026-12-20',
+    posterImage: '/images/luke-02-poster.jpg',
     bigTakeaway: 'God’s greatest gift arrived humbly — bringing good news of great joy for everyone!',
     storyParagraphs: [
       'When it was time for God’s own Son to be born, you might expect a glittering golden palace. Instead, Mary and Joseph had to travel to the little town of Bethlehem, where every guest room was packed full!',

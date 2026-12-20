@@ -102,7 +102,7 @@ export default function KidsHomePage() {
                   marginBottom: '4px',
                 }}
               >
-                ⭐ Christmas Spotlight · {christmasStory.reference}
+                ⭐ Christmas Video Spotlight · {christmasStory.reference} {christmasStory.videoDuration ? `· ▶ ${christmasStory.videoDuration}` : ''}
               </span>
               <h2 style={{ margin: '0 0 4px 0', fontSize: '1.28rem', color: '#1e293b' }}>
                 {christmasStory.title}
@@ -112,7 +112,7 @@ export default function KidsHomePage() {
               </p>
             </div>
             <Link href={`/stories/${christmasStory.slug}`} className="btn-primary">
-              ⭐ Read the Nativity Story &rarr;
+              ▶ Watch the Nativity Video &rarr;
             </Link>
           </section>
         )}
