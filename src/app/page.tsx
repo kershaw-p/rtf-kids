@@ -4,6 +4,7 @@ import { KIDS_STORIES } from '../data/stories';
 
 export default function KidsHomePage() {
   const featured = KIDS_STORIES[0]; // Mark 10 — Don't Shoo the Kids!
+  const christmasStory = KIDS_STORIES.find((s) => s.slug === 'luke-2-the-night-jesus-was-born');
   const otStories = KIDS_STORIES.filter((s) => s.testament === 'Old Testament');
   const ntStories = KIDS_STORIES.filter((s) => s.testament === 'New Testament');
 
@@ -71,6 +72,50 @@ export default function KidsHomePage() {
             />
           </div>
         </section>
+
+        {/* Seasonal Christmas Spotlight */}
+        {christmasStory && (
+          <section
+            aria-label="Christmas story spotlight"
+            className="sketch-card"
+            style={{
+              padding: '18px 24px',
+              marginBottom: '26px',
+              backgroundColor: '#fffbeb',
+              borderColor: '#e9c46a',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '14px',
+            }}
+          >
+            <div style={{ flex: '1 1 320px' }}>
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: '0.75rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.8px',
+                  color: '#b83200',
+                  marginBottom: '4px',
+                }}
+              >
+                ⭐ Christmas Spotlight · {christmasStory.reference}
+              </span>
+              <h2 style={{ margin: '0 0 4px 0', fontSize: '1.28rem', color: '#1e293b' }}>
+                {christmasStory.title}
+              </h2>
+              <p style={{ margin: 0, fontSize: '0.94rem', color: '#475569' }}>
+                {christmasStory.subtitle}
+              </p>
+            </div>
+            <Link href={`/stories/${christmasStory.slug}`} className="btn-primary">
+              ⭐ Read the Nativity Story &rarr;
+            </Link>
+          </section>
+        )}
 
         {/* Featured Video Episode Spotlight */}
         <section aria-labelledby="featured-episode-heading" style={{ marginBottom: '44px' }}>

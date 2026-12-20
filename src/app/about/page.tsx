@@ -47,8 +47,29 @@ export default function KidsAboutPage() {
               <li><strong>100% free forever:</strong> No subscriptions, no in-app purchases, and no paywalls.</li>
               <li><strong>Zero adverts:</strong> No banner ads, pop-ups, or sponsored links.</li>
               <li><strong>Zero accounts &amp; zero personal data:</strong> Children never sign in, and quiz answers stay strictly in the browser and disappear when the page closes.</li>
-              <li><strong>Zero tracking cookies:</strong> Videos are hosted directly on our own media domain with no YouTube tracking embeds.</li>
+              <li><strong>Zero tracking cookies:</strong> Videos are hosted directly on our own media domain with no YouTube tracking embeds, and fonts are self-hosted at build time.</li>
+              <li><strong>Child-safe navigation:</strong> Links to the full adult Bible study site sit only in the Grown-Ups areas and footer, never in the children’s top bar.</li>
             </ul>
+          </div>
+
+          <div
+            style={{
+              backgroundColor: '#faf6ec',
+              border: '1.5px solid #e6dcc8',
+              borderRadius: '12px',
+              padding: '18px 22px',
+              marginBottom: '22px',
+            }}
+          >
+            <h2 style={{ margin: '0 0 8px 0', fontSize: '1.15rem', color: '#1e293b' }}>
+              How Our Stories &amp; Animations Are Made (AI Disclosure)
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.95rem', color: '#334155', lineHeight: 1.7 }}>
+              Every Bible story, quiz question, memory verse, and leader note is written, checked against Scripture,
+              and curated under human editorial direction by Root to Fruit. Our Living Sketchbook illustrations,
+              animations, and voiceovers are produced with the help of modern AI creative tools, carefully reviewed
+              before publishing so they remain warm, accurate, and age-appropriate for children.
+            </p>
           </div>
 
           <p style={{ margin: '0 0 20px 0', fontSize: '0.96rem', color: '#475569', lineHeight: 1.7 }}>

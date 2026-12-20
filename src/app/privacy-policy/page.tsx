@@ -26,9 +26,9 @@ export default function KidsPrivacyPage() {
           </p>
           <ul style={{ lineHeight: 1.8, color: '#334155', paddingLeft: '20px', marginBottom: '20px', display: 'grid', gap: '8px' }}>
             <li><strong>No personal data collected:</strong> We do not ask for names, email addresses, ages, locations, or accounts.</li>
-            <li><strong>No cookies or advertising trackers:</strong> This website sets zero tracking cookies, uses no advertising networks, and embeds no third-party tracking video players.</li>
+            <li><strong>No cookies or advertising trackers:</strong> This website sets zero tracking cookies, uses no advertising or analytics scripts, self-hosts its web fonts at build time (zero requests to third-party font servers), and embeds no third-party tracking video players.</li>
             <li><strong>Local-only quizzes:</strong> Olive’s Quick Quiz runs purely inside your browser while the page is open — no answers or scores are ever sent to or stored on any server.</li>
-            <li><strong>External links:</strong> Links to the main adult study site (<code>root-to-fruit.faith</code>) are clearly labelled and sit inside the Grown-Ups drawer or header/footer.</li>
+            <li><strong>External links:</strong> Links to the main adult study site (<code>root-to-fruit.faith</code>) are kept out of the children’s top header and appear only inside the Grown-Ups drawer, the About page, and the footer.</li>
           </ul>
           <p style={{ lineHeight: 1.75, color: '#334155', marginBottom: '22px' }}>
             If a parent or guardian has any question about this policy, please email{' '}

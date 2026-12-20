@@ -228,6 +228,17 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               )}
               Your browser does not support video playback.
             </video>
+            <details style={{ marginTop: '12px', fontSize: '0.9rem', color: '#334155' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#3d7a8a', userSelect: 'none' }}>
+                📄 Read Video Transcript (for muted viewing &amp; accessibility)
+              </summary>
+              <div style={{ marginTop: '10px', padding: '12px 14px', backgroundColor: '#faf6ec', borderRadius: '8px', lineHeight: 1.7, display: 'grid', gap: '8px' }}>
+                {story.storyParagraphs.map((para, idx) => (
+                  <p key={idx} style={{ margin: 0 }}>{para}</p>
+                ))}
+                <p style={{ margin: 0, fontWeight: 700 }}>Big Takeaway: {story.bigTakeaway}</p>
+              </div>
+            </details>
           </section>
         ) : story.posterImage ? (
           <section className="sketch-card" style={{ padding: '14px', marginBottom: '26px' }}>

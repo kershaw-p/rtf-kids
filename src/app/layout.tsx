@@ -114,23 +114,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/about" style={{ textDecoration: 'none', fontWeight: 700, fontSize: '0.94rem', color: '#1e293b' }}>
                 For Grown-Ups
               </Link>
-              <a
-                href="https://root-to-fruit.faith"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  textDecoration: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.86rem',
-                  color: '#3d7a8a',
-                  backgroundColor: '#eef7fa',
-                  border: '1.5px solid #c5e2ec',
-                  padding: '6px 12px',
-                  borderRadius: '999px',
-                }}
-              >
-                Main Bible Site &rarr;
-              </a>
             </nav>
           </div>
         </header>
@@ -151,8 +134,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p style={{ margin: '0 0 10px 0', fontFamily: 'var(--font-fredoka), sans-serif', fontSize: '1.1rem', color: '#fff3b0' }}>
               100% Free · No Adverts · No Accounts · Zero Tracking Cookies
             </p>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.9rem', color: '#cbd5e1', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
+            <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem', color: '#cbd5e1', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
               Part of the free, non-commercial <strong>Root to Fruit Bible Study</strong> family — built to help children and families discover God’s love together in a calm, safe space.
+            </p>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: '#94a3b8', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
+              Stories written and edited by Root to Fruit, with Living Sketchbook illustrations and animations created using AI tools under human editorial oversight.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '18px', flexWrap: 'wrap', fontSize: '0.86rem' }}>
               <Link href="/about" style={{ color: '#fff3b0', textDecoration: 'underline' }}>
