@@ -42,8 +42,42 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const kidsSiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://kids.root-to-fruit.faith/#website',
+    name: 'Root to Fruit Kids',
+    url: 'https://kids.root-to-fruit.faith/',
+    inLanguage: 'en-GB',
+    isAccessibleForFree: true,
+    isFamilyFriendly: true,
+    description:
+      'Safe, ad-free Bible stories, animated Living Sketchbook episodes, fun quizzes, memory verses, and printable Sunday-school sheets for children aged 4–11.',
+    audience: {
+      '@type': 'PeopleAudience',
+      audienceType: 'Children and families',
+      suggestedMinAge: 4,
+      suggestedMaxAge: 11,
+    },
+    publisher: {
+      '@id': 'https://root-to-fruit.faith/#organization',
+      '@type': 'Organization',
+      name: 'Root to Fruit Bible Study',
+      url: 'https://root-to-fruit.faith/',
+    },
+    isPartOf: {
+      '@id': 'https://root-to-fruit.faith/#website',
+    },
+  };
+
   return (
     <html lang="en-GB" className={`${fredoka.variable} ${nunito.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(kidsSiteSchema) }}
+        />
+      </head>
       <body>
         {/* Child-Safe Header */}
         <header
